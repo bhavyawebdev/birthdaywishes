@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Kriti 🌸</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --rose: #e8789a;
+    --pink: #f4a7bf;
+    --blush: #fce4ec;
+    --cream: #fff8f2;
+    --gold: #d4a855;
+    --soft-purple: #c9a7d4;
+    --mint: #a8d8c8;
+    --text-dark: #4a2c3a;
+    --text-mid: #7a4a5e;
+    --text-light: #b08090;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Lato', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    overflow-x: hidden;
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3Ctext y='16' font-size='16'%3E🌸%3C/text%3E%3C/svg%3E") 10 10, auto;
+  }
+
+  /* ============ PAGES ============ */
+  .page {
+    min-height: 100vh;
+    width: 100%;
+    display: none;
+    position: relative;
+    overflow: hidden;
+  }
+  .page.active { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+
+  /* ============ PAGE 1 — NAME REVEAL ============ */
+  #page-intro {
+    background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 30%, #e8aac8 60%, #d4a0c0 100%);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .petal {
+    position: absolute;
+    font-size: 22px;
+    opacity: 0;
+    animation: petalFall linear infinite;
+    pointer-events: none;
+  }
+  @keyframes petalFall {
+    0%   { transform: translateY(-60px) rotate(0deg); opacity: 0; }
+    10%  { opacity: 1; }
+    90%  { opacity: 0.8; }
+    100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+  }
+
+  .intro-name {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(72px, 14vw, 140px);
+    color: #fff;
+    text-shadow: 0 4px 32px rgba(180,60,100,0.35);
+    opacity: 0;
+    transform: scale(0.5);
+    animation: namePop 1.2s cubic-bezier(.175,.885,.32,1.275) 0.5s forwards;
+    letter-spacing: 4px;
+  }
+  @keyframes namePop {
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  .intro-heart {
+    font-size: 48px;
+    opacity: 0;
+    animation: fadeUp 1s ease 1.8s forwards;
+    display: block;
+    margin: 10px 0;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .intro-sub {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(16px, 3vw, 24px);
+    color: rgba(255,255,255,0.9);
+    opacity: 0;
+    animation: fadeUp 1s ease 2.3s forwards;
+    font-style: italic;
+    letter-spacing: 2px;
+  }
+
+  .intro-btn {
+    margin-top: 36px;
+    padding: 14px 48px;
+    background: rgba(255,255,255,0.2);
+    border: 2px solid rgba(255,255,255,0.8);
+    color: #fff;
+    font-family: 'Dancing Script', cursive;
+    font-size: 22px;
+    border-radius: 50px;
+    cursor: pointer;
+    opacity: 0;
+    animation: fadeUp 1s ease 3s forwards;
+    transition: all 0.3s;
+    backdrop-filter: blur(6px);
+  }
+  .intro-btn:hover { background: rgba(255,255,255,0.4); transform: scale(1.05); }
+
+  /* ============ PAGE 2 — LOADER ============ */
+  #page-loader {
+    background: linear-gradient(160deg, #2d1b30 0%, #4a1540 50%, #2d1b30 100%);
+    flex-direction: column;
+    gap: 30px;
+    text-align: center;
+    padding: 2rem;
+  }
+
+  .loader-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(22px, 5vw, 40px);
+    color: #f4c8d8;
+    letter-spacing: 3px;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.3s forwards;
+  }
+
+  .loader-msg {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(28px, 6vw, 54px);
+    color: var(--gold);
+    opacity: 0;
+    animation: fadeUp 1s ease 0.8s forwards;
+  }
+
+  .progress-bar-wrap {
+    width: min(480px, 85vw);
+    height: 6px;
+    background: rgba(255,255,255,0.12);
+    border-radius: 10px;
+    overflow: hidden;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 1.2s forwards;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--rose), var(--gold), var(--soft-purple));
+    border-radius: 10px;
+    transition: width 0.08s linear;
+  }
+
+  .loader-steps {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 1.6s forwards;
+  }
+  .loader-steps li {
+    font-size: 15px;
+    color: rgba(255,255,255,0.5);
+    font-style: italic;
+    transition: color 0.5s, transform 0.3s;
+  }
+  .loader-steps li.done { color: var(--gold); transform: translateX(8px); }
+
+  .stars-loader {
+    font-size: 28px;
+    letter-spacing: 12px;
+    animation: shimmer 1.5s ease-in-out infinite;
+  }
+  @keyframes shimmer { 0%,100%{opacity:0.5} 50%{opacity:1} }
+
+  /* ============ PAGE 3 — CAKE ============ */
+  #page-cake {
+    background: radial-gradient(ellipse at 50% 80%, #3d1a4a 0%, #1a0a22 100%);
+    flex-direction: column;
+    text-align: center;
+    gap: 16px;
+    padding: 2rem;
+  }
+
+  .cake-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(28px, 6vw, 52px);
+    color: #f4c8d8;
+    text-shadow: 0 0 20px rgba(244,168,200,0.5);
+    opacity: 0;
+    animation: fadeUp 1s ease 0.3s forwards;
+  }
+  .cake-hint {
+    font-size: 14px;
+    color: rgba(255,255,255,0.45);
+    font-style: italic;
+    letter-spacing: 1px;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.7s forwards;
+  }
+
+  .cake-wrap {
+    position: relative;
+    width: 260px;
+    height: 300px;
+    margin: 0 auto;
+    cursor: pointer;
+    opacity: 0;
+    animation: fadeUp 1.2s ease 1s forwards;
+    filter: drop-shadow(0 0 40px rgba(255,180,100,0.3));
+  }
+  .cake-wrap:hover { filter: drop-shadow(0 0 60px rgba(255,200,120,0.6)); }
+
+  /* SVG Cake */
+  #cake-svg { width: 100%; height: 100%; overflow: visible; }
+
+  .candle-flame {
+    animation: flicker 0.15s ease-in-out infinite alternate;
+    transform-origin: center bottom;
+  }
+  @keyframes flicker {
+    from { transform: scaleX(1) scaleY(1) rotate(-2deg); opacity: 1; }
+    to   { transform: scaleX(0.85) scaleY(1.1) rotate(2deg); opacity: 0.9; }
+  }
+
+  .balloon-float {
+    position: absolute;
+    font-size: 36px;
+    animation: balloonRise 3s ease-in-out infinite;
+    pointer-events: none;
+    cursor: default;
+  }
+  @keyframes balloonRise {
+    0%,100% { transform: translateY(0) rotate(-5deg); }
+    50%      { transform: translateY(-18px) rotate(5deg); }
+  }
+
+  /* Cut animation */
+  #cake-cut-overlay {
+    display: none;
+    position: absolute;
+    inset: 0;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+  }
+  #cake-cut-overlay.show { display: flex; }
+
+  .cut-text {
+    font-family: 'Dancing Script', cursive;
+    font-size: 28px;
+    color: var(--gold);
+    text-shadow: 0 0 20px rgba(212,168,85,0.8);
+    animation: fadeUp 0.5s ease forwards;
+  }
+
+  .confetti-piece {
+    position: fixed;
+    pointer-events: none;
+    font-size: 18px;
+    animation: confettiFall linear forwards;
+    z-index: 9999;
+  }
+  @keyframes confettiFall {
+    from { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+    to   { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+  }
+
+  /* ============ PAGE 4 — MAIN HUB ============ */
+  #page-hub {
+    background: linear-gradient(160deg, #fff0f6 0%, #fce4ec 50%, #f8e8ff 100%);
+    flex-direction: column;
+    gap: 24px;
+    padding: 2rem;
+    text-align: center;
+    justify-content: flex-start;
+    padding-top: 3rem;
+  }
+
+  .hub-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(32px, 7vw, 64px);
+    color: var(--rose);
+    text-shadow: 0 2px 16px rgba(232,120,154,0.2);
+    animation: fadeUp 0.8s ease forwards;
+  }
+
+  .hub-subtitle {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(13px, 2.5vw, 18px);
+    color: var(--text-mid);
+    animation: fadeUp 0.8s ease 0.2s both;
+  }
+
+  .hub-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    justify-content: center;
+    max-width: 720px;
+    animation: fadeUp 0.8s ease 0.4s both;
+  }
+
+  .hub-btn {
+    padding: 14px 28px;
+    border-radius: 50px;
+    border: none;
+    font-family: 'Dancing Script', cursive;
+    font-size: 18px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(.175,.885,.32,1.275);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    position: relative;
+    overflow: hidden;
+  }
+  .hub-btn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(255,255,255,0.2);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .hub-btn:hover::after { opacity: 1; }
+  .hub-btn:hover { transform: translateY(-4px) scale(1.04); box-shadow: 0 8px 30px rgba(0,0,0,0.15); }
+  .hub-btn:active { transform: scale(0.97); }
+
+  .btn-letter  { background: linear-gradient(135deg, #e8789a, #c45880); color: #fff; }
+  .btn-photos  { background: linear-gradient(135deg, #f4a261, #e07040); color: #fff; }
+  .btn-wishes  { background: linear-gradient(135deg, #9b59b6, #7d3c98); color: #fff; }
+  .btn-memory  { background: linear-gradient(135deg, #1abc9c, #16a085); color: #fff; }
+  .btn-quote   { background: linear-gradient(135deg, #d4a855, #b8860b); color: #fff; }
+  .btn-promise { background: linear-gradient(135deg, #e84393, #c2185b); color: #fff; }
+
+  /* ============ MODAL BASE ============ */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(30, 10, 30, 0.7);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    backdrop-filter: blur(6px);
+  }
+  .modal-overlay.open { display: flex; }
+
+  .modal-box {
+    background: var(--cream);
+    border-radius: 24px;
+    padding: 2rem;
+    max-width: 680px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    animation: modalPop 0.4s cubic-bezier(.175,.885,.32,1.275) forwards;
+    box-shadow: 0 20px 80px rgba(0,0,0,0.3);
+  }
+  @keyframes modalPop {
+    from { opacity: 0; transform: scale(0.85) translateY(30px); }
+    to   { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 14px; right: 18px;
+    font-size: 26px;
+    cursor: pointer;
+    color: var(--text-light);
+    transition: color 0.2s, transform 0.2s;
+    line-height: 1;
+    background: none;
+    border: none;
+  }
+  .modal-close:hover { color: var(--rose); transform: rotate(90deg) scale(1.2); }
+
+  .modal-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(28px, 6vw, 44px);
+    color: var(--rose);
+    text-align: center;
+    margin-bottom: 1.2rem;
+  }
+
+  /* ============ LETTER MODAL ============ */
+  #modal-letter .modal-box {
+    background: linear-gradient(160deg, #fff8f4, #fce4ec);
+    border: 2px solid rgba(232,120,154,0.2);
+  }
+
+  .letter-body {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(14px, 2.5vw, 17px);
+    line-height: 1.9;
+    color: var(--text-dark);
+    white-space: pre-line;
+    text-align: left;
+  }
+
+  .letter-sig {
+    font-family: 'Dancing Script', cursive;
+    font-size: 28px;
+    color: var(--rose);
+    text-align: right;
+    margin-top: 1.5rem;
+  }
+
+  /* ============ PHOTOS MODAL ============ */
+  #modal-photos .modal-box { background: #1a0a22; }
+  #modal-photos .modal-title { color: var(--gold); }
+
+  .photos-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+
+  .photo-frame {
+    aspect-ratio: 1;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 3px solid var(--gold);
+    position: relative;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+    background: linear-gradient(135deg, #3d1a4a, #2a0a35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .photo-frame:hover { transform: scale(1.04) rotate(1deg); box-shadow: 0 8px 30px rgba(212,168,85,0.4); }
+  .photo-frame img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; }
+
+  .photo-placeholder {
+    font-size: 32px;
+    opacity: 0.6;
+  }
+  .photo-label {
+    font-family: 'Dancing Script', cursive;
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    text-align: center;
+    padding: 0 8px;
+  }
+
+  /* ============ WISHES MODAL ============ */
+  #modal-wishes .modal-box {
+    background: linear-gradient(160deg, #f8f0ff, #ede0ff);
+    border: 2px solid rgba(201,167,212,0.3);
+  }
+  .wishes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 14px;
+    margin-top: 0.5rem;
+  }
+  .wish-card {
+    background: rgba(255,255,255,0.7);
+    border-radius: 16px;
+    padding: 1rem;
+    border: 1.5px solid rgba(201,167,212,0.4);
+    text-align: center;
+    transition: transform 0.3s;
+  }
+  .wish-card:hover { transform: translateY(-4px); }
+  .wish-card .icon { font-size: 28px; display: block; margin-bottom: 8px; }
+  .wish-card p { font-family: 'Playfair Display', serif; font-size: 14px; color: var(--text-dark); line-height: 1.6; font-style: italic; }
+
+  /* ============ MEMORY MODAL ============ */
+  #modal-memory .modal-box {
+    background: linear-gradient(160deg, #e8f8f0, #d0f0e0);
+  }
+  .memory-item {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    padding: 14px 0;
+    border-bottom: 1px dashed rgba(22,160,133,0.25);
+  }
+  .memory-item:last-child { border-bottom: none; }
+  .memory-num {
+    min-width: 36px;
+    height: 36px;
+    background: linear-gradient(135deg, #1abc9c, #16a085);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 700;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .memory-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    color: var(--text-dark);
+    line-height: 1.7;
+    font-style: italic;
+    padding-top: 6px;
+  }
+
+  /* ============ QUOTE MODAL ============ */
+  #modal-quote .modal-box {
+    background: linear-gradient(160deg, #fff8e8, #fef0c0);
+    text-align: center;
+  }
+  .big-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: 80px;
+    color: var(--gold);
+    line-height: 0.7;
+    opacity: 0.4;
+  }
+  .quote-text {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(17px, 3vw, 22px);
+    color: var(--text-dark);
+    line-height: 1.8;
+    font-style: italic;
+    margin: 0.5rem 0;
+  }
+  .quote-author {
+    font-size: 14px;
+    color: var(--text-light);
+    letter-spacing: 2px;
+    margin-top: 0.5rem;
+  }
+  .quote-nav {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    margin-top: 1.5rem;
+  }
+  .quote-nav button {
+    padding: 10px 28px;
+    border-radius: 50px;
+    border: 2px solid var(--gold);
+    background: transparent;
+    color: var(--gold);
+    font-family: 'Dancing Script', cursive;
+    font-size: 18px;
+    cursor: pointer;
+    transition: all 0.25s;
+  }
+  .quote-nav button:hover { background: var(--gold); color: #fff; }
+
+  /* ============ PROMISE MODAL ============ */
+  #modal-promise .modal-box {
+    background: linear-gradient(160deg, #fff0f6, #ffe0ee);
+    border: 2px solid rgba(232,67,147,0.2);
+    text-align: center;
+  }
+  .promise-heart { font-size: 56px; animation: heartbeat 1.5s ease-in-out infinite; display: inline-block; }
+  @keyframes heartbeat { 0%,100%{transform:scale(1)} 50%{transform:scale(1.18)} }
+
+  .promise-list {
+    list-style: none;
+    text-align: left;
+    margin-top: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .promise-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    color: var(--text-dark);
+    line-height: 1.7;
+    padding: 10px 14px;
+    background: rgba(255,255,255,0.6);
+    border-radius: 12px;
+    border-left: 4px solid var(--rose);
+    font-style: italic;
+  }
+  .promise-icon { font-size: 18px; flex-shrink: 0; margin-top: 2px; }
+
+  /* ============ BALLOONS (cake page) ============ */
+  .floating-balloon {
+    position: absolute;
+    font-size: 42px;
+    pointer-events: none;
+    animation: balloonRise 4s ease-in-out infinite;
+  }
+  .fb1 { left: 5%; top: 10%; animation-delay: 0s; }
+  .fb2 { right: 6%; top: 8%; animation-delay: 0.8s; }
+  .fb3 { left: 12%; top: 60%; animation-delay: 1.5s; }
+  .fb4 { right: 10%; top: 55%; animation-delay: 0.4s; }
+
+  /* ============ AUDIO ============ */
+  #bg-audio { display: none; }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width: 480px) {
+    .photos-grid { grid-template-columns: repeat(2, 1fr); }
+    .hub-buttons { gap: 10px; }
+    .hub-btn { padding: 12px 20px; font-size: 16px; }
+  }
+
+  /* ============ NEW MOMENTS MODAL (OVERLAY) ============ */
+  .overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.85);
+    z-index: 2000;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(8px);
+    padding: 1rem;
+  }
+  .mbox {
+    background: #0f0514;
+    border-radius: 30px;
+    padding: 30px 20px;
+    max-width: 500px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    border: 1px solid rgba(212, 168, 85, 0.2);
+    animation: mboxSlide 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+  }
+  @keyframes mboxSlide {
+    from { transform: translateY(50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+  .drag-pill {
+    width: 50px;
+    height: 5px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    margin: -10px auto 20px auto;
+  }
+  .mclose {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: none;
+    border: none;
+    font-size: 22px;
+    cursor: pointer;
+    z-index: 10;
+  }
+  .mtitle {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(24px, 6vw, 32px);
+    text-align: center;
+    margin-bottom: 20px;
+    font-weight: 700;
+  }
+  .hbtn {
+    padding: 14px 28px;
+    border-radius: 50px;
+    border: none;
+    font-family: 'Dancing Script', cursive;
+    font-size: 18px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(.175,.885,.32,1.275);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    position: relative;
+    overflow: hidden;
+    color: #fff;
+    background: linear-gradient(135deg, #f4a261, #e07040);
+  }
+  .hbtn:hover { transform: translateY(-4px) scale(1.04); box-shadow: 0 8px 30px rgba(0,0,0,0.15); }
+  .hbtn:active { transform: scale(0.97); }
+  .hbtn-icon { font-size: 20px; }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--pink); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<!-- ========== AUDIO ========== -->
+<audio id="bg-audio" loop>
+  <!-- Birthday song via Web Audio API — generated below -->
+</audio>
+
+<!-- ========== PAGE 1: NAME REVEAL ========== -->
+<div class="page active" id="page-intro">
+  <!-- Falling petals (generated by JS) -->
+  <div class="intro-name">Kriti</div>
+  <span class="intro-heart">🌸</span>
+  <p class="intro-sub">Something special is waiting for you...</p>
+  <button class="intro-btn" onclick="goToLoader()">Open Your Surprise 🎁</button>
+</div>
+
+<!-- ========== PAGE 2: LOADER ========== -->
+<div class="page" id="page-loader">
+  <div class="stars-loader">✨ 🌙 ✨</div>
+  <p class="loader-title">Loading Your Surprise</p>
+  <p class="loader-msg">💌 Just for you, Kriti...</p>
+  <div class="progress-bar-wrap">
+    <div class="progress-bar-fill" id="progress-fill"></div>
+  </div>
+  <ul class="loader-steps" id="loader-steps">
+    <li id="step1">🌸 Gathering all the love...</li>
+    <li id="step2">🎂 Baking your cake...</li>
+    <li id="step3">💌 Writing from the heart...</li>
+    <li id="step4">🎈 Tying the balloons...</li>
+    <li id="step5">✨ Adding a little magic...</li>
+  </ul>
+</div>
+
+<!-- ========== PAGE 3: CAKE ========== -->
+<div class="page" id="page-cake">
+  <span class="floating-balloon fb1">🎈</span>
+  <span class="floating-balloon fb2">🎀</span>
+  <span class="floating-balloon fb3">🎈</span>
+  <span class="floating-balloon fb4">🎊</span>
+
+  <p class="cake-title">Happy Birthday, Kriti! 🌸</p>
+  <p class="cake-hint">✨ Tap the cake to cut it! ✨</p>
+
+  <div class="cake-wrap" id="cake-wrap" onclick="cutCake()">
+    <svg id="cake-svg" viewBox="0 0 260 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Plate -->
+      <ellipse cx="130" cy="268" rx="115" ry="18" fill="#f4c8d8" opacity="0.5"/>
+
+      <!-- Cake base layer 3 -->
+      <rect x="20" y="210" width="220" height="55" rx="8" fill="#f06292"/>
+      <rect x="20" y="210" width="220" height="14" rx="4" fill="#e91e8c" opacity="0.4"/>
+      <!-- Frosting drip layer 3 -->
+      <path d="M20 216 Q35 226 50 216 Q65 206 80 216 Q95 226 110 216 Q125 206 140 216 Q155 226 170 216 Q185 206 200 216 Q215 226 230 216 Q242 206 240 216 L240 210 L20 210 Z" fill="white" opacity="0.7"/>
+
+      <!-- Cake layer 2 -->
+      <rect x="32" y="160" width="196" height="55" rx="8" fill="#f48fb1"/>
+      <rect x="32" y="160" width="196" height="12" rx="4" fill="#ec407a" opacity="0.4"/>
+      <!-- Frosting drip layer 2 -->
+      <path d="M32 166 Q47 178 62 166 Q77 155 92 166 Q107 178 122 166 Q137 155 152 166 Q167 178 182 166 Q197 155 212 166 Q224 178 228 166 L228 160 L32 160 Z" fill="white" opacity="0.7"/>
+
+      <!-- Cake layer 1 (top) -->
+      <rect x="50" y="114" width="160" height="50" rx="8" fill="#fce4ec"/>
+      <rect x="50" y="114" width="160" height="12" rx="4" fill="#f48fb1" opacity="0.5"/>
+      <!-- Frosting drip layer 1 -->
+      <path d="M50 120 Q63 132 76 120 Q89 108 102 120 Q115 132 128 120 Q141 108 154 120 Q167 132 180 120 Q193 108 206 120 Q212 130 210 120 L210 114 L50 114 Z" fill="white" opacity="0.85"/>
+
+      <!-- Decorative dots on cake -->
+      <circle cx="60" cy="190" r="5" fill="white" opacity="0.6"/>
+      <circle cx="90" cy="235" r="4" fill="white" opacity="0.5"/>
+      <circle cx="140" cy="188" r="6" fill="white" opacity="0.55"/>
+      <circle cx="190" cy="232" r="5" fill="white" opacity="0.6"/>
+      <circle cx="210" cy="185" r="4" fill="white" opacity="0.5"/>
+      <circle cx="75" cy="142" r="4" fill="#f48fb1" opacity="0.7"/>
+      <circle cx="130" cy="138" r="5" fill="#f48fb1" opacity="0.6"/>
+      <circle cx="185" cy="142" r="4" fill="#f48fb1" opacity="0.7"/>
+
+      <!-- Heart on cake -->
+      <path d="M122 148 C122 145 118 140 113 140 C108 140 104 144 104 149 C104 154 108 158 122 166 C136 158 140 154 140 149 C140 144 136 140 131 140 C126 140 122 145 122 148 Z" fill="#e91e8c" opacity="0.7"/>
+
+      <!-- Stars on cake -->
+      <text x="68" y="200" font-size="10" fill="white" opacity="0.8">★</text>
+      <text x="175" y="200" font-size="10" fill="white" opacity="0.8">★</text>
+      <text x="75" y="248" font-size="8" fill="white" opacity="0.7">✦</text>
+      <text x="195" y="248" font-size="8" fill="white" opacity="0.7">✦</text>
+
+      <!-- Candles -->
+      <!-- Candle 1 -->
+      <rect x="72" y="78" width="10" height="38" rx="4" fill="#f4a261"/>
+      <rect x="72" y="78" width="10" height="10" rx="3" fill="#f06292" opacity="0.4"/>
+      <ellipse cx="77" cy="78" rx="5" ry="3" fill="#ffd54f"/>
+      <!-- Flame 1 -->
+      <g class="candle-flame">
+        <ellipse cx="77" cy="70" rx="5" ry="9" fill="#ffeb3b" opacity="0.9"/>
+        <ellipse cx="77" cy="72" rx="3" ry="6" fill="#ff9800"/>
+        <ellipse cx="77" cy="74" rx="1.5" ry="3" fill="#ff5722"/>
+      </g>
+
+      <!-- Candle 2 -->
+      <rect x="100" y="72" width="10" height="44" rx="4" fill="#9c27b0"/>
+      <rect x="100" y="72" width="10" height="10" rx="3" fill="#7b1fa2" opacity="0.4"/>
+      <ellipse cx="105" cy="72" rx="5" ry="3" fill="#ffd54f"/>
+      <!-- Flame 2 -->
+      <g class="candle-flame" style="animation-delay:0.07s">
+        <ellipse cx="105" cy="64" rx="5" ry="9" fill="#ffeb3b" opacity="0.9"/>
+        <ellipse cx="105" cy="66" rx="3" ry="6" fill="#ff9800"/>
+        <ellipse cx="105" cy="68" rx="1.5" ry="3" fill="#ff5722"/>
+      </g>
+
+      <!-- Candle 3 (center, tallest) -->
+      <rect x="123" y="64" width="12" height="52" rx="5" fill="#e91e8c"/>
+      <rect x="123" y="64" width="12" height="12" rx="4" fill="#ad1457" opacity="0.4"/>
+      <ellipse cx="129" cy="64" rx="6" ry="3.5" fill="#ffd54f"/>
+      <!-- Flame 3 -->
+      <g class="candle-flame" style="animation-delay:0.12s">
+        <ellipse cx="129" cy="54" rx="6" ry="11" fill="#ffeb3b" opacity="0.95"/>
+        <ellipse cx="129" cy="57" rx="4" ry="7" fill="#ff9800"/>
+        <ellipse cx="129" cy="60" rx="2" ry="4" fill="#ff5722"/>
+      </g>
+
+      <!-- Candle 4 -->
+      <rect x="150" y="70" width="10" height="46" rx="4" fill="#26c6da"/>
+      <rect x="150" y="70" width="10" height="10" rx="3" fill="#00838f" opacity="0.4"/>
+      <ellipse cx="155" cy="70" rx="5" ry="3" fill="#ffd54f"/>
+      <!-- Flame 4 -->
+      <g class="candle-flame" style="animation-delay:0.05s">
+        <ellipse cx="155" cy="62" rx="5" ry="9" fill="#ffeb3b" opacity="0.9"/>
+        <ellipse cx="155" cy="64" rx="3" ry="6" fill="#ff9800"/>
+        <ellipse cx="155" cy="66" rx="1.5" ry="3" fill="#ff5722"/>
+      </g>
+
+      <!-- Candle 5 -->
+      <rect x="178" y="76" width="10" height="40" rx="4" fill="#66bb6a"/>
+      <rect x="178" y="76" width="10" height="10" rx="3" fill="#388e3c" opacity="0.4"/>
+      <ellipse cx="183" cy="76" rx="5" ry="3" fill="#ffd54f"/>
+      <!-- Flame 5 -->
+      <g class="candle-flame" style="animation-delay:0.09s">
+        <ellipse cx="183" cy="68" rx="5" ry="9" fill="#ffeb3b" opacity="0.9"/>
+        <ellipse cx="183" cy="70" rx="3" ry="6" fill="#ff9800"/>
+        <ellipse cx="183" cy="72" rx="1.5" ry="3" fill="#ff5722"/>
+      </g>
+
+      <!-- Glow under candles -->
+      <ellipse cx="130" cy="116" rx="80" ry="6" fill="#ffeb3b" opacity="0.12"/>
+    </svg>
+
+    <div id="cake-cut-overlay">
+      <p class="cut-text">🎂 Yay! Cake Cut! 🎉</p>
+      <p class="cut-text" style="font-size:20px; color:#f4c8d8;">Make a wish, Kriti! 🌟</p>
+    </div>
+  </div>
+
+  <button class="intro-btn" onclick="goToHub()" id="enter-btn" style="display:none; margin-top:1rem; background:rgba(212,168,85,0.25); border-color:var(--gold); color:var(--gold); font-size:20px;">
+    Enter Your Special World 🌸
+  </button>
+</div>
+
+<!-- ========== PAGE 4: HUB ========== -->
+<div class="page" id="page-hub">
+  <p class="hub-title">It's Your Day, Kriti! 🌸</p>
+  <p class="hub-subtitle">Choose what you want to open first, beautiful 💖</p>
+
+  <div class="hub-buttons">
+    <button class="hub-btn btn-letter"  onclick="openModal('modal-letter')">💌 Birthday Letter</button>
+    <button class="hbtn photos" onclick="open_('op')"><span class="hbtn-icon">💛</span>Our Moments</button>
+    <button class="hub-btn btn-wishes"  onclick="openModal('modal-wishes')">🌟 Birthday Wishes</button>
+    <button class="hub-btn btn-memory"  onclick="openModal('modal-memory')">💚 Reasons I'm Lucky</button>
+    <button class="hub-btn btn-quote"   onclick="openModal('modal-quote')">✨ Words for You</button>
+    <button class="hub-btn btn-promise" onclick="openModal('modal-promise')">🤞 My Promises to You</button>
+  </div>
+
+  <!-- Floating petals on hub -->
+  <div style="position:absolute;inset:0;pointer-events:none;overflow:hidden;" id="hub-petals"></div>
+</div>
+
+<!-- ========== MODAL: LETTER ========== -->
+<div class="modal-overlay" id="modal-letter">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('modal-letter')">✕</button>
+    <div class="modal-title">💌 A Letter For You</div>
+    <div class="letter-body">Dear Kriti,
+
+Today, on your special day, I sit here thinking about what I want to say to you — and honestly, no words feel big enough.
+
+You are one of those rare people who makes the world a little brighter just by being in it. The way you laugh, the way you care, the way you show up for the people you love — it's something I've always admired about you.
+
+I remember all the small moments we've shared — the silly conversations that turned into long hours, the times you listened when I needed someone, the way you always made me feel seen. Those memories are some of my most treasured.
+
+You deserve a birthday that feels as magical as you are. I hope today wraps you in warmth, fills your heart with joy, and reminds you how deeply you are loved — not just today, but every single day.
+
+On this day, I want you to forget every worry, every hard thing, every doubt. Just feel the love. Feel the happiness. You have earned every bit of it.
+
+Kriti, my dearest friend — you are incredible. Don't ever let anyone tell you otherwise. The world is a better, more beautiful place with you in it.
+
+Happy Birthday, my love. 🌸
+
+Here's to you — may this year bring you everything your heart has quietly been wishing for.
+
+With all the love in the world,</div>
+    <div class="letter-sig">Your Best Friend 💖</div>
+  </div>
+</div>
+
+<!-- MEMORIES (replace photos modal) --> <div class="overlay overlay-photos" id="op" onclick="bg_close(event,'op')"> <div class="mbox"><div class="drag-pill"></div> <button class="mclose" onclick="close_('op')" style="color:rgba(255,255,255,0.55)">✕</button> <div class="mtitle" style="color:var(--gold)">💛 Our Little Moments</div> <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:4px"> <div style="background:linear-gradient(135deg,#2d0a40,#3d1055);border-radius:16px;padding:16px 12px;border:1.5px solid rgba(212,168,85,0.35);text-align:center;transition:transform 0.25s" ontouchstart="this.style.transform='scale(0.96)'" ontouchend="this.style.transform=''"> <div style="font-size:clamp(28px,8vw,38px);margin-bottom:8px">🌙</div> <p style="font-family:'Dancing Script',cursive;font-size:clamp(13px,4vw,16px);color:var(--gold);margin-bottom:6px;font-weight:600">Late Night Talks</p> <p style="font-family:'Playfair Display',serif;font-size:clamp(11px,3vw,13px);color:rgba(255,255,255,0.65);line-height:1.7;font-style:italic">Those 2am conversations that felt like the whole world stopped just for us.</p> </div> <div style="background:linear-gradient(135deg,#1a0a35,#2d0a40);border-radius:16px;padding:16px 12px;border:1.5px solid rgba(232,120,154,0.35);text-align:center;transition:transform 0.25s" ontouchstart="this.style.transform='scale(0.96)'" ontouchend="this.style.transform=''"> <div style="font-size:clamp(28px,8vw,38px);margin-bottom:8px">😂</div> <p style="font-family:'Dancing Script',cursive;font-size:clamp(13px,4vw,16px);color:var(--pink);margin-bottom:6px;font-weight:600">That One Laugh</p> <p style="font-family:'Playfair Display',serif;font-size:clamp(11px,3vw,13px);color:rgba(255,255,255,0.65);line-height:1.7;font-style:italic">You know the one. The laugh we couldn't stop even when we tried. That one.</p> </div> <div style="background:linear-gradient(135deg,#0a1a35,#1a2a50);border-radius:16px;padding:16px 12px;border:1.5px solid rgba(168,216,200,0.35);text-align:center;transition:transform 0.25s" ontouchstart="this.style.transform='scale(0.96)'" ontouchend="this.style.transform=''"> <div style="font-size:clamp(28px,8vw,38px);margin-bottom:8px">🤝</div> <p style="font-family:'Dancing Script',cursive;font-size:clamp(13px,4vw,16px);color:var(--mint);margin-bottom:6px;font-weight:600">Always There</p> <p style="font-family:'Playfair Display',serif;font-size:clamp(11px,3vw,13px);color:rgba(255,255,255,0.65);line-height:1.7;font-style:italic">Every time I needed someone, without fail, you showed up. That means everything.</p> </div> <div style="background:linear-gradient(135deg,#1a0a1a,#2d1040);border-radius:16px;padding:16px 12px;border:1.5px solid rgba(201,167,212,0.35);text-align:center;transition:transform 0.25s" ontouchstart="this.style.transform='scale(0.96)'" ontouchend="this.style.transform=''"> <div style="font-size:clamp(28px,8vw,38px);margin-bottom:8px">🌸</div> <p style="font-family:'Dancing Script',cursive;font-size:clamp(13px,4vw,16px);color:var(--purple);margin-bottom:6px;font-weight:600">Small Things</p> <p style="font-family:'Playfair Display',serif;font-size:clamp(11px,3vw,13px);color:rgba(255,255,255,0.65);line-height:1.7;font-style:italic">The small things you do without thinking — that's where I see your true heart.</p> </div> <div style="background:linear-gradient(135deg,#1a1000,#2d2000);border-radius:16px;padding:16px 12px;border:1.5px solid rgba(212,168,85,0.3);text-align:center;transition:transform 0.25s" ontouchstart="this.style.transform='scale(0.96)'" ontouchend="this.style.transform=''"> <div style="font-size:clamp(28px,8vw,38px);margin-bottom:8px">⭐</div> <p style="font-family:'Dancing Script',cursive;font-size:clamp(13px,4vw,16px);color:var(--gold);margin-bottom:6px;font-weight:600">Your Energy</p> <p style="font-family:'Playfair Display',serif;font-size:clamp(11px,3vw,13px);color:rgba(255,255,255,0.65);line-height:1.7;font-style:italic">You walk into a moment and everything just feels better. That's rare. That's you.</p> </div> <div style="background:linear-gradient(135deg,#1a0014,#2d0028);border-radius:16px;padding:16px 12px;border:1.5px solid rgba(232,120,154,0.3);text-align:center;transition:transform 0.25s" ontouchstart="this.style.transform='scale(0.96)'" ontouchend="this.style.transform=''"> <div style="font-size:clamp(28px,8vw,38px);margin-bottom:8px">💌</div> <p style="font-family:'Dancing Script',cursive;font-size:clamp(13px,4vw,16px);color:var(--rose);margin-bottom:6px;font-weight:600">Us, Always</p> <p style="font-family:'Playfair Display',serif;font-size:clamp(11px,3vw,13px);color:rgba(255,255,255,0.65);line-height:1.7;font-style:italic">No matter what changes, this friendship is one thing I will always, always protect.</p> </div> </div> <p style="font-family:'Dancing Script',cursive;font-size:clamp(15px,4.5vw,18px);color:var(--gold);text-align:center;margin-top:14px">These moments live in my heart forever 💛</p> </div> </div>
+
+<!-- ========== MODAL: WISHES ========== -->
+<div class="modal-overlay" id="modal-wishes">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('modal-wishes')">✕</button>
+    <div class="modal-title">🌟 My Wishes for You</div>
+    <div class="wishes-grid">
+      <div class="wish-card">
+        <span class="icon">🌸</span>
+        <p>May every morning bring you a reason to smile and every night end in peace.</p>
+      </div>
+      <div class="wish-card">
+        <span class="icon">💫</span>
+        <p>May all your dreams, big and small, quietly find their way to you this year.</p>
+      </div>
+      <div class="wish-card">
+        <span class="icon">🌺</span>
+        <p>May you always be surrounded by people who see your worth and love you truly.</p>
+      </div>
+      <div class="wish-card">
+        <span class="icon">🦋</span>
+        <p>May this year be your most beautiful chapter yet — full of growth and magic.</p>
+      </div>
+      <div class="wish-card">
+        <span class="icon">✨</span>
+        <p>May happiness chase you down and refuse to let go, today and always.</p>
+      </div>
+      <div class="wish-card">
+        <span class="icon">🎀</span>
+        <p>May you love yourself fiercely, because you deserve all the love you give to others.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== MODAL: REASONS ========== -->
+<div class="modal-overlay" id="modal-memory">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('modal-memory')">✕</button>
+    <div class="modal-title" style="color:#1abc9c;">💚 Why I'm Lucky to Know You</div>
+    <div>
+      <div class="memory-item">
+        <div class="memory-num">1</div>
+        <p class="memory-text">You never judge. You just listen — with your whole heart, every single time.</p>
+      </div>
+      <div class="memory-item">
+        <div class="memory-num">2</div>
+        <p class="memory-text">Your laugh is genuinely contagious. It makes every room feel warmer.</p>
+      </div>
+      <div class="memory-item">
+        <div class="memory-num">3</div>
+        <p class="memory-text">You always know the right thing to say, even when there are no right words.</p>
+      </div>
+      <div class="memory-item">
+        <div class="memory-num">4</div>
+        <p class="memory-text">You're unapologetically yourself — and that's the most beautiful thing about you.</p>
+      </div>
+      <div class="memory-item">
+        <div class="memory-num">5</div>
+        <p class="memory-text">You make ordinary days feel like they matter. That's a rare, rare gift.</p>
+      </div>
+      <div class="memory-item">
+        <div class="memory-num">6</div>
+        <p class="memory-text">Simply — having you in my life is one of the greatest blessings I know. 💚</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== MODAL: QUOTES ========== -->
+<div class="modal-overlay" id="modal-quote">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('modal-quote')">✕</button>
+    <div class="modal-title" style="color:var(--gold);">✨ Words for You</div>
+    <div class="big-quote">"</div>
+    <p class="quote-text" id="quote-text">You are enough — a thousand times enough.</p>
+    <p class="quote-author" id="quote-author">— Just the truth</p>
+    <div class="quote-nav">
+      <button onclick="prevQuote()">← Prev</button>
+      <button onclick="nextQuote()">Next →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ========== MODAL: PROMISES ========== -->
+<div class="modal-overlay" id="modal-promise">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('modal-promise')">✕</button>
+    <div class="modal-title" style="color:#e84393;">🤞 My Promises to You</div>
+    <div style="text-align:center; margin-bottom:0.5rem;">
+      <span class="promise-heart">💖</span>
+    </div>
+    <ul class="promise-list">
+      <li><span class="promise-icon">🌸</span>I promise to always be there for you — in your best days and your worst ones.</li>
+      <li><span class="promise-icon">💬</span>I promise to always listen, even when I don't have the perfect answer.</li>
+      <li><span class="promise-icon">😂</span>I promise to make you laugh whenever you need it the most.</li>
+      <li><span class="promise-icon">🤝</span>I promise to never let distance or time change what we have.</li>
+      <li><span class="promise-icon">✨</span>I promise to keep reminding you how amazing you are, because you forget sometimes.</li>
+      <li><span class="promise-icon">🎂</span>I promise to celebrate every birthday of yours like it's the most important day of the year — because it is.</li>
+    </ul>
+  </div>
+</div>
+
+<script>
+// ========== PETAL GENERATOR ==========
+function spawnPetals(container, count = 20) {
+  const petals = ['🌸','🌺','🌼','💮','🌷'];
+  for (let i = 0; i < count; i++) {
+    const el = document.createElement('span');
+    el.className = 'petal';
+    el.textContent = petals[Math.floor(Math.random() * petals.length)];
+    el.style.left = Math.random() * 100 + 'vw';
+    el.style.fontSize = (14 + Math.random() * 16) + 'px';
+    el.style.animationDuration = (5 + Math.random() * 8) + 's';
+    el.style.animationDelay = (Math.random() * 6) + 's';
+    container.appendChild(el);
+  }
+}
+spawnPetals(document.getElementById('page-intro'), 25);
+
+// ========== BIRTHDAY SONG (Web Audio API) ==========
+let audioCtx = null;
+let songInterval = null;
+let playingSong = false;
+
+const NOTES = {
+  C4:261.63, D4:293.66, E4:329.63, F4:349.23,
+  G4:392.00, A4:440.00, Bb4:466.16, B4:493.88,
+  C5:523.25, D5:587.33, E5:659.25, F5:698.46, G5:783.99
+};
+
+const happyBirthday = [
+  ['C4',0.75],['C4',0.25],['D4',1],['C4',1],['F4',1],['E4',2],
+  ['C4',0.75],['C4',0.25],['D4',1],['C4',1],['G4',1],['F4',2],
+  ['C4',0.75],['C4',0.25],['C5',1],['A4',1],['F4',1],['E4',1],['D4',2],
+  ['Bb4',0.75],['Bb4',0.25],['A4',1],['F4',1],['G4',1],['F4',2]
+];
+
+function playNote(freq, duration, startTime) {
+  if (!audioCtx) return;
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
+  osc.type = 'sine';
+  osc.frequency.setValueAtTime(freq, startTime);
+  gain.gain.setValueAtTime(0.18, startTime);
+  gain.gain.exponentialRampToValueAtTime(0.001, startTime + duration * 0.95);
+  osc.start(startTime);
+  osc.stop(startTime + duration);
+}
+
+function playSong() {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  let t = audioCtx.currentTime + 0.1;
+  const tempo = 0.45;
+  happyBirthday.forEach(([note, beats]) => {
+    playNote(NOTES[note], beats * tempo * 0.9, t);
+    t += beats * tempo;
+  });
+  return t - audioCtx.currentTime;
+}
+
+function startSongLoop() {
+  if (playingSong) return;
+  playingSong = true;
+  function loop() {
+    const duration = playSong();
+    songInterval = setTimeout(loop, (duration + 0.3) * 1000);
+  }
+  loop();
+}
+
+// ========== PAGE TRANSITIONS ==========
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function goToLoader() {
+  showPage('page-loader');
+  startSongLoop();
+  runLoader();
+}
+
+function runLoader() {
+  const fill = document.getElementById('progress-fill');
+  const steps = document.querySelectorAll('#loader-steps li');
+  let pct = 0;
+  let stepIdx = 0;
+  const stepPcts = [20, 40, 60, 80, 100];
+  const interval = setInterval(() => {
+    pct += 1;
+    fill.style.width = pct + '%';
+    if (pct === stepPcts[stepIdx]) {
+      steps[stepIdx].classList.add('done');
+      stepIdx++;
+    }
+    if (pct >= 100) {
+      clearInterval(interval);
+      setTimeout(() => showPage('page-cake'), 600);
+    }
+  }, 40);
+}
+
+function goToHub() {
+  showPage('page-hub');
+  spawnPetals(document.getElementById('hub-petals'), 30);
+}
+
+// ========== CAKE CUT ==========
+let cakeCut = false;
+function cutCake() {
+  if (cakeCut) return;
+  cakeCut = true;
+
+  // Launch confetti
+  for (let i = 0; i < 60; i++) {
+    const c = document.createElement('div');
+    c.className = 'confetti-piece';
+    c.textContent = ['🌸','✨','🎊','💕','⭐','🎈'][Math.floor(Math.random()*6)];
+    c.style.left = (10 + Math.random() * 80) + 'vw';
+    c.style.top = (Math.random() * 30) + 'vh';
+    c.style.animationDuration = (1.5 + Math.random() * 2) + 's';
+    c.style.animationDelay = (Math.random() * 0.8) + 's';
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 4000);
+  }
+
+  // Hide candle flames
+  document.querySelectorAll('.candle-flame').forEach(f => {
+    f.style.transition = 'opacity 0.5s';
+    f.style.opacity = '0';
+  });
+
+  // Show overlay
+  document.getElementById('cake-cut-overlay').classList.add('show');
+
+  // Show enter button
+  setTimeout(() => {
+    document.getElementById('enter-btn').style.display = 'inline-block';
+    document.getElementById('enter-btn').style.animation = 'fadeUp 0.8s ease forwards';
+  }, 1200);
+}
+
+// ========== MODAL LOGIC ==========
+function openModal(id) {
+  document.getElementById(id).classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.querySelectorAll('.modal-overlay').forEach(overlay => {
+  overlay.addEventListener('click', e => {
+    if (e.target === overlay) closeModal(overlay.id);
+  });
+});
+
+// ========== QUOTES ==========
+const quotes = [
+  { text: "You are enough — a thousand times enough.", author: "Bhavya" },
+  { text: "She believed she could, so she did.", author: "Bhavya" },
+  { text: "Be yourself; everyone else is already taken.", author: "Bhavya" },
+  { text: "You are the universe experiencing itself.", author: "Bhavya" },
+  { text: "In a world full of ordinary, you are extraordinary.", author: "Bhavya" },
+  { text: "The most beautiful thing you can wear is confidence.", author: "Bhavya" },
+  { text: "She is clothed in strength and dignity, and she laughs without fear of the future.", author: "Bhavya" },
+];
+let qIdx = 0;
+function updateQuote() {
+  document.getElementById('quote-text').textContent = quotes[qIdx].text;
+  document.getElementById('quote-author').textContent = quotes[qIdx].author;
+}
+function nextQuote() { qIdx = (qIdx + 1) % quotes.length; updateQuote(); }
+function prevQuote() { qIdx = (qIdx - 1 + quotes.length) % quotes.length; updateQuote(); }
+
+// ========== NEW MODAL LOGIC (open_, close_, bg_close) ==========
+function open_(id) {
+  const el = document.getElementById(id);
+  el.style.display = 'flex';
+  document.body.style.overflow = 'hidden';
+}
+function close_(id) {
+  const el = document.getElementById(id);
+  el.style.display = 'none';
+  document.body.style.overflow = '';
+}
+function bg_close(e, id) {
+  if (e.target === document.getElementById(id)) {
+    close_(id);
+  }
+}
+</script>
+</body>
+</html>
